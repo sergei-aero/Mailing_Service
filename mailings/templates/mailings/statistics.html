@@ -1,0 +1,23 @@
+{% extends 'mailings/base.html' %}
+{% block content %}
+<h2>Статистика по вашим рассылкам</h2>
+<table class="table table-bordered">
+    <tr>
+        <th>Всего попыток отправки:</th>
+        <td>{{ total_attempts }}</td>
+    </tr>
+    <tr>
+        <th>Успешных:</th>
+        <td>{{ successful }}</td>
+    </tr>
+    <tr>
+        <th>Неуспешных:</th>
+        <td>{{ failed }}</td>
+    </tr>
+    <tr>
+        <th>Отправлено сообщений (успешно):</th>
+        <td>{{ total_sent_messages }}</td>
+    </tr>
+</table>
+<a href="{% url 'mailings:index' %}" class="btn btn-secondary">На главную</a>
+{% endblock %}
