@@ -1,0 +1,25 @@
+{% extends 'mailings/base.html' %}
+{% block content %}
+<h1>Рассылки</h1>
+<a href="{% url 'mailings:mailing_create' %}" class="btn btn-primary mb-3">Добавить рассылку</a>
+<table class="table table-bordered">
+    <thead>
+        <tr><th>ID</th><th>Период</th><th>Статус</th><th>Сообщение</th><th>Действия</th</tr>
+    </thead>
+    <tbody>
+    {% for mailing in mailings %}
+        <tr>
+            <td>{{ mailing.id }}</td>
+            <td>{{ mailing.start_datetime|date:"d.m.Y H:i" }} – {{ mailing.end_datetime|date:"d.m.Y H:i" }}</td>
+            <td>{{ mailing.status }}</td>
+            <td>{{ mailing.message.subject }}</td>
+            <td>
+                <a href="{% url 'mailings:mailing_detail' mailing.pk %}" class="btn btn-sm btn-info">Детали</a>
+                <a href="{% url 'mailings:mailing_update' mailing.pk %}" class="btn btn-sm btn-warning">Изменить</a>
+                <a href="{% url 'mailings:mailing_delete' mailing.pk %}" class="btn btn-sm btn-danger">Удалить</a>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
